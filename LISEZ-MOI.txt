@@ -1,0 +1,4 @@
+KPC - site multi-pages en motion design (sans dependance externe sauf les polices)
+Double-cliquez sur index.html. Gardez assets/ et media/ a cote des pages.
+Pages : index, a-propos, services, 7 pages de services, contact.
+Scene animee de l'accueil : src/scene.svg (boucle de 20 s). Regeneration : python3 build.py

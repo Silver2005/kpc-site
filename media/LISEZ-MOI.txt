@@ -1,0 +1,13 @@
+PHOTOS (secours) : mer, port, chargement, route, depot, achat, vehicules, mines, accessoires, informatique, conseil, import-export, contact  (.jpg)
+chargement.jpg est pour l'instant une copie de achat.jpg : remplace-la par une photo "la grue pose le conteneur sur le camion".
+
+VIDEO DU VOYAGE (le plus important) :
+Depose UNE video nommee  voyage.mp4  dans ce dossier. Le site la detecte tout seul.
+Elle raconte tout le trajet : bateau en mer -> arrivee au port -> la grue charge le conteneur sur le camion -> le camion roule vers le Burkina.
+Elle avance et recule avec la molette (scroll scrub) et remplace les photos des etapes mer, port, chargement, route.
+
+Encodage pour un scrub fluide (image cle a chaque image) :
+  ffmpeg -i voyage_brut.mp4 -an -vf scale=1920:-2 -c:v libx264 -crf 24 -g 1 -pix_fmt yuv420p voyage.mp4
+Duree conseillee : 20 a 40 s au total (plus c'est long, plus le defilement est doux). Poids : moins de 25 Mo.
+
+Option : une video par etape (mer.mp4, port.mp4, chargement.mp4, route.mp4...) fonctionne aussi si tu n'as pas voyage.mp4.

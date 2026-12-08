@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KPC Import-Export · Commerce Général</title>
+<meta name="description" content="KPC Import-Export / Commerce Général : achat, expédition et fourniture d'équipements du monde entier vers le Burkina Faso.">
+<meta name="theme-color" content="#040b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+  <div id="photos"></div>
+  <video id="voyage" src="media/voyage.mp4" muted playsinline preload="auto" onerror="this.remove()"></video>
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+  <canvas id="life"></canvas>
+  <div id="grade"></div>
+  <div class="vig"></div><div id="scrim"></div>
+  <div id="fade"></div>
+
+  <div id="loader"><div class="logocard"><img alt="KPC General Trading" src="data:image/png;base64,/*LOGO*/"></div><div class="bar"><i></i></div><p>Préparation du voyage…</p></div>
+
+  <header class="top">
+    <a class="brand" href="#/" aria-label="KPC, accueil"><b>KPC</b><small>Import-Export · Commerce Général</small></a>
+    <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+  <nav id="menu" aria-hidden="true"><ol id="menuList"></ol></nav>
+  <nav id="rail" aria-label="Progression"></nav>
+  <div id="journey"></div>
+  <div id="counter"></div>
+  <div id="stage" aria-live="polite"></div>
+  <main id="track"></main>
+  <noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff">Ce site nécessite JavaScript. Contact : +226 76 32 19 92</p></noscript>
+  <script type="module">/*JS*/</script>
+</body>
+</html>
