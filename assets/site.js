@@ -31,7 +31,7 @@
   $$('form.quote').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(f));
     const txt = `Bonjour KPC, je suis ${d.nom}${d.societe ? ' (' + d.societe + ')' : ''}.\nService : ${d.volet || f.dataset.volet || 'Autre'}\n${d.message}`;
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    const u = `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`; if (!window.open(u, '_blank')) location.href = u;
   }));
 })();
 

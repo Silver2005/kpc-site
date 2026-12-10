@@ -305,3 +305,7 @@ form.quote textarea{min-height:110px;resize:vertical}form.quote .btn{width:100%}
 .rv.l.up,.rv.r.up{transform:none}
 .route:not(.in) .glow{animation:none;stroke-dashoffset:1}
 .points:not(.in) li{opacity:0;transform:translateX(-18px)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.aside.rv,.aside.rv.in{opacity:1!important;transform:none!important;transition:none!important}
+form.quote{position:relative}
