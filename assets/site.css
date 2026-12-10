@@ -115,12 +115,12 @@ form.quote textarea{min-height:110px;resize:vertical}form.quote .btn{width:100%}
 
 @media (max-width:1020px){
   .burger{display:grid}
-  .links{position:fixed;inset:0;padding:calc(var(--nav-h) + 16px) 24px 40px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(4,11,31,.97);overflow:auto;opacity:0;visibility:hidden;transition:.3s}
-  body.nav-open .links{opacity:1;visibility:visible}
+  .links{position:fixed;inset:0;padding:calc(var(--nav-h) + 16px) 24px 40px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(4,11,31,.97);overflow:auto;opacity:0;visibility:hidden;pointer-events:none;transition:.3s}
+  body.nav-open .links{opacity:1;visibility:visible;pointer-events:auto}
   .links>a,.dd>a.dd-t{font:600 19px Sora,sans-serif;padding:14px 8px;border-radius:12px}
   .links a.active::after,.dd>a.active::after{left:8px;right:auto;width:36px;bottom:6px}
   .dd-t i{display:none}
-  .dd-m{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:0 0 8px 14px;margin:0;min-width:0;backdrop-filter:none}
+  .dd-m{position:static;opacity:1;visibility:inherit;transform:none;box-shadow:none;border:0;background:none;padding:0 0 8px 14px;margin:0;min-width:0;backdrop-filter:none}
   .dd-m::before{display:none}.dd-m a{font-size:15.5px;padding:9px 8px}.dd-m a.all{display:none}
   .links .nav-cta{margin:16px 0 0;padding:15px}
   .grid2{grid-template-columns:1fr;gap:36px}.aside{position:static}
@@ -128,7 +128,7 @@ form.quote textarea{min-height:110px;resize:vertical}form.quote .btn{width:100%}
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}.sec{padding:60px 0}.steps,.cards,.cards.four,.foot-grid{grid-template-columns:1fr}
-  .hero{min-height:84vh}.hero .wrap{padding-bottom:44px}.scard{min-height:250px}.card{padding:24px}
+  .hero{min-height:84vh;min-height:84svh}.hero .wrap{padding-bottom:44px}.scard{min-height:250px}.card{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
@@ -309,3 +309,20 @@ form.quote textarea{min-height:110px;resize:vertical}form.quote .btn{width:100%}
 
 .aside.rv,.aside.rv.in{opacity:1!important;transform:none!important;transition:none!important}
 form.quote{position:relative}
+
+@media(max-width:900px){form.quote input,form.quote select,form.quote textarea{font-size:16px}}
+#devis{scroll-margin-top:calc(var(--nav-h) + 16px)}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
+@media(max-width:900px){
+  .hero .bg{inset:0!important;transform:none!important;will-change:auto}
+  .hero::before{background:linear-gradient(0deg,rgba(3,8,24,.92) 0%,rgba(3,8,24,.72) 55%,rgba(3,8,24,.45) 100%)}
+  .foot ul{gap:0}.foot ul a{display:block;padding:11px 0}
+  .facts a,.crumbs a{display:inline-block;padding:10px 0}
+  .btn{min-height:46px}
+  .hero h1 .w{white-space:nowrap}
+}
+@media(hover:none){.rv{transition-duration:.5s}}
+#devis{scroll-margin-top:100px}
+form.quote select{text-overflow:ellipsis}

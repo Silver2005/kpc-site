@@ -21,7 +21,7 @@
 
   // bandeau : l'image avance et glisse avec le défilement
   const bgs = $$('.hero .bg,.pano .pbg');
-  if (bgs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (bgs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width:901px) and (hover:hover)').matches) {
     let tick = false;
     const upd = () => { tick = false; const y = Math.min(scrollY, 900); bgs.forEach(b => { b.style.transform = `translate3d(0,${(y * 0.25).toFixed(1)}px,0)`; }); };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
@@ -46,7 +46,7 @@
   $$('.hero h1,.home-hero h1,.cine h1').forEach(h => {
     let i = 0;
     const wrap = n => { [...n.childNodes].forEach(c => {
-      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(' ')); else { const w = document.createElement('span'); w.className = 'w'; w.innerHTML = `<span style="--i:${i++}">${t}</span>`; f.appendChild(w); } }); c.replaceWith(f); }
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(' ')); else if (/^[.,!?;:…]+$/.test(t)) { const pv = c.previousSibling, lw = pv && pv.querySelectorAll ? [...pv.querySelectorAll('.w>span')].pop() : null; if (lw) lw.append(t); else f.appendChild(document.createTextNode(t)); } else { const w = document.createElement('span'); w.className = 'w'; w.innerHTML = `<span style="--i:${i++}">${t}</span>`; f.appendChild(w); } }); c.replaceWith(f); }
       else if (c.nodeType === 1) wrap(c); }); };
     wrap(h);
     $$('em', h).forEach(e => { e.style.display = 'inline'; });
